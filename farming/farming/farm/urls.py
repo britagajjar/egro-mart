@@ -1,0 +1,38 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('register/', views.register, name='register'),
+    path('login/', views.user_login, name='login'),
+    path('logout/', views.user_logout, name='logout'),
+    path('', views.index, name='index'),
+    path('dashboard/', views.dashboard, name='dashboard'),
+    path('farmers/', views.farmer_list, name='farmer_list'),
+    path('farmers/add/', views.add_farmer, name='add_farmer'),
+    path('farmers/edit/<int:id>/', views.edit_farmer, name='edit_farmer'),
+    path('farmers/delete/<int:id>/', views.delete_farmer, name='delete_farmer'),
+    path('produce/', views.produce_list, name='produce_list'),
+    path('produce/add/', views.add_produce, name='add_produce'),
+    path('produce/edit/<int:id>/', views.edit_produce, name='edit_produce'),
+    path('produce/delete/<int:id>/', views.delete_produce, name='delete_produce'),
+    path('sales/', views.sale_list, name='sale_list'),
+    path('sales/add/', views.add_sale, name='add_sale'),
+    path('sales/edit/<int:id>/', views.edit_sale, name='edit_sale'),
+    path('sales/delete/<int:id>/', views.delete_sale, name='delete_sale'),
+    path('fertilizer/',views.fertilizer_prediction,name='fertilizer'),
+    path('crop-recommendation/', views.crop_recommendation, name='crop_recommendation'),
+    path('orders/', views.order_list, name='order_list'),
+    path('orders/add/', views.add_order, name='add_order'),
+    path('orders/edit/<int:id>/', views.edit_order, name='edit_order'),
+    path('orders/delete/<int:id>/', views.delete_order, name='delete_order'),
+    path("about/", views.about, name="about"),
+    path("contact/", views.contact, name="contact"),
+    path("shop/",views.shop,name="shop"),
+    path("add-to-cart/<int:id>/",views.add_to_cart,name="add_to_cart"),
+    path("cart/",views.cart,name="cart"),
+    path("remove-cart/<int:id>/",views.remove_from_cart,name="remove_from_cart"),
+    path("checkout/", views.checkout, name="checkout"),
+    path("place-order/", views.place_order, name="place_order"),
+    path("order-success/",views.order_success,name="order_success"),
+]
+    

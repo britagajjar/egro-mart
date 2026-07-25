@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fertilizer Recommendation System</title>
+
+
+<style>
+    body{
+        margin:0;
+        padding:0;
+        font-family:Arial, sans-serif;
+        background:#f4f7f6;
+    }
+
+    .container{
+        width:600px;
+        margin:40px auto;
+        background:#fff;
+        padding:30px;
+        border-radius:10px;
+        box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+    h1{
+        text-align:center;
+        color:#28a745;
+        margin-bottom:20px;
+    }
+
+    label{
+        font-weight:bold;
+        display:block;
+        margin-top:10px;
+    }
+
+    input, select{
+        width:100%;
+        padding:10px;
+        margin-top:5px;
+        border:1px solid #ccc;
+        border-radius:5px;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        margin-top:20px;
+        background:#28a745;
+        color:white;
+        border:none;
+        border-radius:5px;
+        font-size:16px;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#218838;
+    }
+
+    .result{
+        margin-top:20px;
+        padding:15px;
+        background:#d4edda;
+        color:#155724;
+        border-radius:5px;
+        text-align:center;
+        font-size:20px;
+        font-weight:bold;
+    }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Fertilizer Recommendation System</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Temperature</label>
+    <input type="number" name="temperature" required>
+
+    <label>Humidity</label>
+    <input type="number" name="humidity" required>
+
+    <label>Moisture</label>
+    <input type="number" name="moisture" required>
+
+    <label>Soil Type</label>
+    <select name="soil">
+        <option value="Sandy">Sandy</option>
+        <option value="Loamy">Loamy</option>
+        <option value="Black">Black</option>
+        <option value="Red">Red</option>
+        <option value="Clayey">Clayey</option>
+    </select>
+
+    <label>Crop Type</label>
+    <select name="crop">
+        <option value="Maize">Maize</option>
+        <option value="Sugarcane">Sugarcane</option>
+        <option value="Cotton">Cotton</option>
+        <option value="Tobacco">Tobacco</option>
+        <option value="Paddy">Paddy</option>
+        <option value="Barley">Barley</option>
+        <option value="Wheat">Wheat</option>
+        <option value="Oil seeds">Oil Seeds</option>
+        <option value="Pulses">Pulses</option>
+        <option value="Ground Nuts">Ground Nuts</option>
+    </select>
+
+    <label>Nitrogen</label>
+    <input type="number" name="nitrogen" required>
+
+    <label>Potassium</label>
+    <input type="number" name="potassium" required>
+
+    <label>Phosphorous</label>
+    <input type="number" name="phosphorous" required>
+
+    <button type="submit">
+        Recommend Fertilizer
+    </button>
+</form>
+
+{% if prediction %}
+<div class="result">
+    Recommended Fertilizer: {{ prediction }}
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>

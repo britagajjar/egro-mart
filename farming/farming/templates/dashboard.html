@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard | Farming Management System</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+
+body{
+    background:#f4f7f6;
+    font-family:'Segoe UI',sans-serif;
+}
+
+/* Navbar */
+
+.navbar{
+    background:#2e7d32;
+}
+
+.navbar-brand{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.nav-link{
+    color:white !important;
+    font-weight:500;
+}
+
+.nav-link:hover{
+    color:#ffd54f !important;
+}
+
+/* Welcome */
+
+.welcome{
+    background:linear-gradient(135deg,#2e7d32,#66bb6a);
+    color:white;
+    border-radius:20px;
+    padding:50px;
+    margin-top:30px;
+    text-align:center;
+    box-shadow:0px 5px 20px rgba(0,0,0,.2);
+}
+
+.welcome h1{
+    font-size:45px;
+    font-weight:bold;
+}
+
+.welcome p{
+    font-size:20px;
+}
+
+/* Cards */
+
+.dashboard-card{
+
+    border:none;
+    border-radius:20px;
+    color:white;
+    transition:.3s;
+    box-shadow:0px 5px 20px rgba(0,0,0,.15);
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.card-icon{
+
+    font-size:45px;
+    margin-bottom:15px;
+
+}
+
+.farmer{
+    background:#43a047;
+}
+
+.produce{
+    background:#1e88e5;
+}
+
+.sales{
+    background:#fb8c00;
+}
+
+.orders{
+    background:#6f42c1;
+}
+
+.stock{
+    background:#00897b;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand" href="/">
+Agro Mart
+</a>
+
+<button class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+<li class="nav-item">
+<a class="nav-link" href="/">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/dashboard/">Dashboard</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/farmers/">Farmers</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/produce/">Produce</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/orders/">Orders</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/shop/">Shop</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/logout/">Logout</a>
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+<!-- Welcome -->
+
+<div class="container">
+
+<div class="welcome">
+
+<h1>
+Welcome To Agro Mart
+</h1>
+
+<p>
+
+Manage Farmers, Products, Orders and Sales Easily
+
+</p>
+
+</div>
+
+<!-- Dashboard Cards -->
+
+<div class="row mt-5">
+
+<!-- Farmer -->
+
+<div class="col-lg-3 col-md-5 col-7 mb-4">
+
+<div class="card dashboard-card farmer text-center p-4">
+
+<i class="fa-solid fa-users card-icon"></i>
+
+<h2>{{ farmers }}</h2>
+
+<h6>Total Farmers</h6>
+
+</div>
+
+</div>
+
+<!-- Produce -->
+
+<div class="col-lg-3 col-md-5 col-7 mb-4">
+
+<div class="card dashboard-card produce text-center p-4">
+
+<i class="fa-solid fa-seedling card-icon"></i>
+
+<h2>{{ produce }}</h2>
+
+<h6>Total Products</h6>
+
+</div>
+
+</div>
+
+<!-- Sales 
+
+<div class="col-lg-2 col-md-4 col-6 mb-4">
+
+<div class="card dashboard-card sales text-center p-4">
+
+<i class="fa-solid fa-chart-line card-icon"></i>
+
+<h2>{{ sales }}</h2>
+
+<h6>Total Sales</h6>
+
+</div>
+
+</div>-->
+
+<!-- Orders -->
+
+<div class="col-lg-3 col-md-6 mb-3">
+
+<div class="card dashboard-card orders text-center p-4">
+
+<i class="fa-solid fa-cart-shopping card-icon"></i>
+
+<h2>{{ orders }}</h2>
+
+<h6>Total Orders</h6>
+
+</div>
+
+</div>
+
+<!-- Stock -->
+
+<div class="col-lg-3 col-md-6 mb-3">
+
+<div class="card dashboard-card stock text-center p-4">
+
+<i class="fa-solid fa-boxes-stacked card-icon"></i>
+
+<h2>{{ total_stock }}</h2>
+
+<h6>Total Stock</h6>
+
+</div>
+
+</div>
+
+</div>
+<!-- ===================================== -->
+<!-- Product Wise Stock -->
+<!-- ===================================== -->
+
+<div class="card shadow border-0 mt-4">
+
+    <div class="card-header bg-success text-white">
+
+        <h4>
+             Product Wise Stock
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-success">
+
+                <tr>
+
+                    <th>#</th>
+                    <th>Product</th>
+                    <th>Farmer</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Unit</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for item in stock_details %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ item.product_name }}</td>
+
+                    <td>{{ item.farmer.name }}</td>
+
+                    <td>₹ {{ item.price }}</td>
+
+                    <td>{{ item.quantity }}</td>
+
+                    <td>{{ item.unit }}</td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="6" class="text-center">
+
+                        No Product Available
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<!-- ===================================== -->
+<!-- Low Stock Alert -->
+<!-- ===================================== -->
+
+<div class="card shadow border-danger mt-4">
+
+    <div class="card-header bg-danger text-white">
+
+        <h4>
+
+            ⚠ Low Stock Alert
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+    {% if low_stock %}
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+
+                    <th>Product</th>
+
+                    <th>Farmer</th>
+
+                    <th>Available Stock</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for item in low_stock %}
+
+                <tr>
+
+                    <td>{{ item.product_name }}</td>
+
+                    <td>{{ item.farmer.name }}</td>
+
+                    <td class="text-danger fw-bold">
+
+                        {{ item.quantity }}
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    {% else %}
+
+        <div class="alert alert-success">
+
+            ✅ All Products Have Sufficient Stock.
+
+        </div>
+
+    {% endif %}
+
+    </div>
+
+</div>
+
+
+<!-- ===================================== -->
+<!-- Recent Orders -->
+<!-- ===================================== -->
+
+<div class="card shadow mt-4">
+
+    <div class="card-header bg-dark text-white">
+
+        <h4>
+
+             Recent Orders
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-striped table-bordered">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Order Id</th>
+
+                    <th>Customer</th>
+
+                    <th>Product</th>
+
+                    <!--<th>Quantity</th>-->
+
+                    <th>Status</th>
+
+                    <!--<th>Date</th>-->
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for order in recent_orders %}
+
+                <tr>
+
+                    <td>{{ forloop.counter }}</td>
+
+                    <td>{{ order.customer_name }}</td>
+
+                    <td>{{ order.product_name }}</td>
+
+                    <!--<td>{{ order.quantity }}</td>-->
+
+                    <td>
+
+                        {% if order.status == "Pending" %}
+
+                            <span class="badge bg-warning">
+                                Pending
+                            </span>
+
+                        {% elif order.status == "Processing" %}
+
+                            <span class="badge bg-primary">
+                                Processing
+                            </span>
+
+                        {% elif order.status == "Delivered" %}
+
+                            <span class="badge bg-success">
+                                Delivered
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge bg-secondary">
+                                {{ order.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+<!--
+                    <td>
+                        <b>Ordered:</b><br>
+                        {{ order.order_date|date:"d M Y" }}
+                        
+                        <br><br>
+                        
+                        <b>Updated:</b><br>
+                        {{ order.status_updated_at|date:"d M Y H:i" }}
+                    </td>
+
+                </tr>-->
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="6" class="text-center">
+
+                        No Orders Found
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+<!-- ===================================== -->
+<!-- Quick Actions -->
+<!-- ===================================== -->
+
+<div class="row mt-5">
+
+    <h3 class="text-success mb-4">
+         Quick Actions
+    </h3>
+
+    <div class="col-md-4 mb-5">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="fa-solid fa-users fa-3x text-success mb-3"></i>
+
+                <h5>Farmers</h5>
+
+                <p>
+                    Add, Edit and Manage Farmers
+                </p>
+
+                <a href="/farmers/" class="btn btn-success">
+                    Manage
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4 mb-5">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="fa-solid fa-seedling fa-3x text-primary mb-3"></i>
+
+                <h5>Produce</h5>
+
+                <p>
+                    Manage Products and Stock
+                </p>
+
+                <a href="/produce/" class="btn btn-primary">
+                    Manage
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+<!--
+    <div class="col-md-4 mb-5">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="fa-solid fa-chart-line fa-3x text-warning mb-3"></i>
+
+                <h5>Sales</h5>
+
+                <p>
+                    View Product Sales
+                </p>
+
+                <a href="/sales/" class="btn btn-warning">
+                    Manage
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+-->
+    <div class="col-md-4 mb-5">
+
+        <div class="card shadow border-0 h-100">
+
+            <div class="card-body text-center">
+
+                <i class="fa-solid fa-cart-shopping fa-3x text-danger mb-3"></i>
+
+                <h5>Orders</h5>
+
+                <p>
+                    Track Customer Orders
+                </p>
+
+                <a href="/orders/" class="btn btn-danger">
+                    Manage
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- System Overview -->
+<!-- ===================================== -->
+
+<div class="card shadow border-0 mt-5">
+
+    <div class="card-header bg-success text-white">
+
+        <h4>
+             System Overview
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <p>
+
+            <strong>Farming Management System</strong> helps farmers
+            manage products, stock, orders and sales through a
+            simple dashboard.
+
+        </p>
+
+        <ul>
+
+            <li>✔ Farmer Management</li>
+
+            <li>✔ Product Management</li>
+
+            <li>✔ Customer Orders</li>
+
+            <li>✔ Sales Records</li>
+
+            <li>✔ Crop Recommendation</li>
+
+            <li>✔ Fertilizer Prediction</li>
+
+            <li>✔ Product Shop</li>
+
+            <li>✔ Contact & About Pages</li>
+
+        </ul>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- Farming Tips -->
+<!-- ===================================== -->
+
+<div class="card shadow mt-4">
+
+    <div class="card-header bg-primary text-white">
+
+        <h4>
+
+             Farming Tips
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <marquee behavior="scroll" direction="left">
+
+            🌾 Use Organic Fertilizer |
+            💧 Save Water |
+            🌿 Test Soil Before Sowing |
+            🚜 Modern Farming Increases Productivity |
+            ☀ Grow Crops According to Weather
+
+        </marquee>
+
+    </div>
+
+</div>
+
+<!-- ===================================== -->
+<!-- Footer -->
+<!-- ===================================== -->
+
+<footer class="mt-5">
+
+<div class="bg-success text-white text-center p-4 rounded">
+
+<h5>
+
+Agro Mart
+
+</h5>
+
+<p>
+
+Developed Using Django • Bootstrap • SQLite
+
+</p>
+
+<p>
+
+© Agro Mart
+
+</p>
+
+</div>
+
+</footer>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
